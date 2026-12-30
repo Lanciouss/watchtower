@@ -1,0 +1,73 @@
+api_bind = "127.0.0.1:8787"
+refresh_secs = 2
+security_refresh_secs = 300
+systemd_refresh_secs = 60
+startup_splash = true
+compose_edit_roots = []
+critical_units = [
+    "docker.service",
+    "ssh.service",
+    "sshd.service",
+]
+services = []
+
+[thresholds]
+stale_after_secs = 30
+cpu_warn = 70.0
+cpu_fire = 90.0
+gpu_warn = 80.0
+gpu_fire = 92.0
+vram_warn = 80.0
+vram_fire = 92.0
+ram_warn = 70.0
+ram_fire = 85.0
+swap_warn = 60.0
+swap_fire = 85.0
+disk_warn = 78.0
+disk_fire = 92.0
+backup_warn_hours = 24.0
+backup_fire_hours = 48.0
+http_slow_ms = 1000
+n8n_failed_warn = 1
+n8n_failed_fire = 5
+n8n_stuck_warn = 1
+n8n_stuck_fire = 3
+n8n_no_success_fire_mins = 60
+ollama_vram_warn = 80.0
+ollama_vram_fire = 92.0
+ollama_slow_ms = 2000
+ngrok_error_rate_warn = 1.0
+ngrok_error_rate_fire = 5.0
+ssh_spike_min = 10
+ssh_spike_multiplier = 3.0
+ufw_warn = 50
+ufw_fire = 200
+error_logs_min_warn = 10
+error_logs_spike_multiplier = 2.0
+updates_warn = 1
+updates_fire = 50
+
+[collectors]
+docker_enabled = true
+docker_socket = "/var/run/docker.sock"
+net_probe_enabled = false
+net_probe_target = "1.1.1.1"
+net_probe_interval_secs = 10
+net_probe_timeout_ms = 1200
+net_probe_window = 20
+ollama_enabled = false
+ollama_url = "http://127.0.0.1:11434"
+n8n_enabled = false
+n8n_url = "http://127.0.0.1:5678"
+n8n_api_key_env = "WATCHTOWER_N8N_API_KEY"
+n8n_window_hours = 24
+n8n_stuck_after_mins = 30
+ngrok_enabled = false
+ngrok_url = "http://127.0.0.1:4040"
+
+[actions]
+systemd_enabled = false
+enabled = false
+timeout_secs = 60
+verify_poll_ms = 1000
+health_grace_ms = 5000

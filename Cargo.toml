@@ -1,0 +1,22 @@
+[package]
+name = "watchtower"
+version = "0.1.11"
+edition = "2021"
+rust-version = "1.80"
+description = "A local-first terminal watchtower for Linux hosts"
+license = "MIT"
+repository = "https://github.com/Lanciouss/watchtower"
+default-run = "watchtower"
+
+[dependencies]
+crossterm = "0.28"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+libc = "0.2"
+png = "0.17"
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,17 @@
+[Unit]
+Description=Watchtower read-only host status API (loopback only)
+Documentation=https://github.com/Lanciouss/watchtower
+After=network.target
+
+[Service]
+Type=simple
+# Resolve watchtower from the user's ~/.local/bin first, then the system path.
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env watchtower serve --bind 127.0.0.1:8787
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+Environment=NO_COLOR=1
+
+[Install]
+WantedBy=default.target
